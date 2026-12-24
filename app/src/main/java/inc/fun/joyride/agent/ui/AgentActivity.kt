@@ -102,7 +102,8 @@ class AgentActivity : Activity() {
         watchers.forEach { it.cancel() }; watchers = emptyList()
         chatInput = null
         root.removeAllViews()
-        val v = pages.last()()
+        val builder: () -> View = pages[pages.size - 1]
+        val v = builder()
         v.alpha = 0f
         root.addView(v, FrameLayout.LayoutParams(-1, -1))
         v.animate().alpha(1f).setDuration(160).start()
